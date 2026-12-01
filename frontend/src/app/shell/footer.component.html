@@ -1,52 +1,29 @@
-<footer class="main-footer on-dark">
+<footer class="main-footer">
   <div class="footer-shell">
     <div class="footer-column brand-col">
-      <img src="assets/mip-logo-short-compact.png" alt="MIP logo" class="footer-logo">
+      <div class="footer-logo-row">
+        <img src="assets/mip-logo-short.png" alt="MIP logo" class="footer-logo" width="480" height="162">
+      </div>
       <p class="footer-brand-title">Medical Informatics Platform</p>
       <p class="footer-brand-desc">
-        A privacy-preserving research infrastructure for federated clinical data analysis across Europe.
+        A federated privacy-preserving research infrastructure for clinical data analysis across Europe.
       </p>
-
-      <nav class="footer-links-row" aria-label="Quick links">
-        <a
-          href="https://github.com/Medical-Informatics-Platform/mip"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="footer-quick-link"
-        >
-          <mip-icon name="code" [size]="16" />
-          GitHub
-        </a>
-        <a
-          href="https://www.ebrains.eu/tools/medical-informatics-platform"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="footer-quick-link"
-        >
-          <mip-icon name="globe" [size]="16" />
-          EBRAINS
-        </a>
-        <a href="mailto:mip@chuv.ch" class="footer-quick-link">
-          <mip-icon name="life-buoy" [size]="16" />
-          Support
-        </a>
-      </nav>
     </div>
 
     <div class="footer-column institutional-col">
       <p class="footer-col-title">Powered by</p>
       <div class="institutional-logos">
-        <a href="https://ebrains.eu/" target="_blank" rel="noopener noreferrer" class="partner-link">
-          <img src="assets/footer/logo_ebrains.png" alt="EBRAINS logo" class="partner-logo">
-        </a>
-        <a href="https://www.athenarc.gr" target="_blank" rel="noopener noreferrer" class="partner-link">
+        <a href="https://www.athenarc.gr/" target="_blank" rel="noopener noreferrer" class="partner-link">
           <img src="assets/footer/athenarc.png" alt="Athena Research Center logo" class="partner-logo athena-logo">
         </a>
-        <a href="https://www.chuv.ch" target="_blank" rel="noopener noreferrer" class="partner-link chuv-link">
+        <a href="https://www.ebrains.eu/" target="_blank" rel="noopener noreferrer" class="partner-link">
+          <img src="assets/footer/logo_ebrains.png" alt="EBRAINS logo" class="partner-logo ebrains-logo">
+        </a>
+        <a href="https://www.chuv.ch/" target="_blank" rel="noopener noreferrer" class="partner-link">
           <img src="assets/footer/CHUV_Logo_Simple_BLANC.png" alt="CHUV logo" class="partner-logo chuv-logo">
         </a>
       </div>
-      <div class="footer-funding-section" role="group" aria-label="Project funding acknowledgements">
+      <div class="footer-funding-section" aria-label="Project funding acknowledgements">
         <p class="footer-col-title footer-funding-title">Co-funded by</p>
         <div class="footer-funding-logos">
           <div
@@ -87,6 +64,16 @@
   </div>
 
   <div class="footer-bottom">
-    <p>&copy; {{ currentYear }} Medical Informatics Platform. All rights reserved.</p>
+    <p class="footer-copyright">
+      <span class="copyright-symbol">© 2015-{{ currentYear }}</span>
+      <a href="https://www.humanbrainproject.eu/" target="_blank" rel="noopener noreferrer" class="footer-meta-link">
+        Human Brain Project
+      </a>
+      <span class="footer-divider">/</span>
+      <a href="https://www.ebrains.eu/" target="_blank" rel="noopener noreferrer" class="footer-meta-link">
+        EBRAINS
+      </a>
+      <span class="footer-copy-end">All rights reserved.</span>
+    </p>
   </div>
 </footer>

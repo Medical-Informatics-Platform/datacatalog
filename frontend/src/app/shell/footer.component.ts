@@ -1,10 +1,8 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { IconComponent } from '../ui/icon.component';
 
 @Component({
   selector: 'mip-footer',
   standalone: true,
-  imports: [IconComponent],
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
