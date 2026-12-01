@@ -11,3 +11,73 @@
 id = "DEBIAN-CVE-2019-1010022"
 ignoreUntil = 2027-04-29
 reason = "Disputed glibc stack-guard bypass; Debian urgency unimportant, no fixed version in any Debian release"
+
+# libxml2 (frontend nginx image, Alpine 3.24, 2.13.9-r5 — latest in the repo):
+# the vulnerable code paths are unreachable. nginx does not link libxml2; it
+# is pulled in only by optional dynamic modules (nginx-module-xslt,
+# nginx-module-njs) that are never load_module'd by the default nginx.conf or
+# the frontend nginx.conf, and the xmlcatalog/xmllint binaries are absent.
+# The frontend serves static files and proxies /services/ to the backend over
+# plaintext HTTP; no untrusted XML is parsed. Removal condition: when Alpine
+# 3.24 ships a patched libxml2, or the image switches to the official
+# nginx:1.31.10-alpine-slim variant that omits the unused nginx-module-*
+# packages.
+[[IgnoredVulns]]
+id = "ALPINE-CVE-2026-86143"
+ignoreUntil = 2027-01-01
+reason = "Unreachable: libxml2 not linked by nginx, xslt/njs modules never loaded, no untrusted XML parsed"
+
+[[IgnoredVulns]]
+id = "ALPINE-CVE-2026-86142"
+ignoreUntil = 2027-01-01
+reason = "Unreachable: libxml2 not linked by nginx, xslt/njs modules never loaded, no untrusted XML parsed"
+
+[[IgnoredVulns]]
+id = "ALPINE-CVE-2026-86141"
+ignoreUntil = 2027-01-01
+reason = "Unreachable: libxml2 not linked by nginx, xslt/njs modules never loaded, no untrusted XML parsed"
+
+[[IgnoredVulns]]
+id = "ALPINE-CVE-2026-86140"
+ignoreUntil = 2027-01-01
+reason = "Unreachable: libxml2 not linked by nginx, xslt/njs modules never loaded, no untrusted XML parsed"
+
+[[IgnoredVulns]]
+id = "ALPINE-CVE-2026-86139"
+ignoreUntil = 2027-01-01
+reason = "Unreachable: libxml2 not linked by nginx, xslt/njs modules never loaded, no untrusted XML parsed"
+
+[[IgnoredVulns]]
+id = "ALPINE-CVE-2026-86138"
+ignoreUntil = 2027-01-01
+reason = "Unreachable: libxml2 not linked by nginx, xslt/njs modules never loaded, no untrusted XML parsed"
+
+[[IgnoredVulns]]
+id = "ALPINE-CVE-2026-86137"
+ignoreUntil = 2027-01-01
+reason = "Unreachable: libxml2 not linked by nginx, xslt/njs modules never loaded, no untrusted XML parsed"
+
+[[IgnoredVulns]]
+id = "ALPINE-CVE-2026-1757"
+ignoreUntil = 2027-01-01
+reason = "Unreachable: libxml2 not linked by nginx, xslt/njs modules never loaded, no untrusted XML parsed"
+
+[[IgnoredVulns]]
+id = "ALPINE-CVE-2026-11979"
+ignoreUntil = 2027-01-01
+reason = "Unreachable: libxml2 not linked by nginx, xslt/njs modules never loaded, no untrusted XML parsed"
+
+[[IgnoredVulns]]
+id = "ALPINE-CVE-2026-0992"
+ignoreUntil = 2027-01-01
+reason = "Unreachable: libxml2 not linked by nginx, xslt/njs modules never loaded, no untrusted XML parsed"
+
+[[IgnoredVulns]]
+id = "ALPINE-CVE-2026-0990"
+ignoreUntil = 2027-01-01
+reason = "Unreachable: libxml2 not linked by nginx, xslt/njs modules never loaded, no untrusted XML parsed"
+
+[[IgnoredVulns]]
+id = "ALPINE-CVE-2026-0989"
+ignoreUntil = 2027-01-01
+reason = "Unreachable: libxml2 not linked by nginx, xslt/njs modules never loaded, no untrusted XML parsed"

@@ -3,4 +3,39 @@
 # release did not exist; it is fixed upstream and Spring Boot 4.1.2 manages
 # Jackson 2.21.7 / 3.1.7, so the suppression is gone. Add entries here only
 # with a CVE id, a reason, and a removal condition.
-vulnerabilities: []
+#
+# libxml2 (frontend nginx image, Alpine 3.24, 2.13.9-r5 — latest in the repo):
+# the vulnerable code paths are unreachable. nginx does not link libxml2; it
+# is pulled in only by optional dynamic modules (nginx-module-xslt,
+# nginx-module-njs) that are never load_module'd by the default nginx.conf or
+# the frontend nginx.conf, and the xmlcatalog/xmllint binaries are absent.
+# The frontend serves static files and proxies /services/ to the backend over
+# plaintext HTTP; no untrusted XML is parsed.
+# Removal condition: when Alpine 3.24 ships a patched libxml2, or the image
+# switches to the official nginx:1.31.10-alpine-slim variant that omits the
+# unused nginx-module-* packages.
+vulnerabilities:
+  - result:
+      plain: CVE-2026-86141
+  - result:
+      plain: CVE-2026-0992
+  - result:
+      plain: CVE-2026-0989
+  - result:
+      plain: CVE-2026-86137
+  - result:
+      plain: CVE-2026-1757
+  - result:
+      plain: CVE-2026-0990
+  - result:
+      plain: CVE-2026-86143
+  - result:
+      plain: CVE-2026-86142
+  - result:
+      plain: CVE-2026-86140
+  - result:
+      plain: CVE-2026-86139
+  - result:
+      plain: CVE-2026-86138
+  - result:
+      plain: CVE-2026-11979
