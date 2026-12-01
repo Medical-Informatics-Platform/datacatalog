@@ -4,6 +4,30 @@ import { CatalogStore } from '../services/catalog.store';
 import { formatCount } from '../services/pathology-tree';
 import { FederationDirectoryComponent } from './federation-directory.component';
 
+interface WorkflowStep {
+  num: string;
+  title: string;
+  body: string;
+}
+
+const WORKFLOW_STEPS: readonly WorkflowStep[] = [
+  {
+    num: '01',
+    title: 'Inspect what exists',
+    body: 'Browse active federations and versioned Common Data Elements (CDEs): groups, variables, data types, units, ranges, and allowed values.',
+  },
+  {
+    num: '02',
+    title: 'Records stay in hospitals',
+    body: 'Each participating medical center maps its cohort to the shared data model locally. Patient-level records never leave the hospital.',
+  },
+  {
+    num: '03',
+    title: 'Analyses run on site',
+    body: 'Authorized researchers run statistical and analytical workflows in MIP; computation travels to each center and only aggregated results are combined.',
+  },
+];
+
 @Component({
   selector: 'mip-overview',
   standalone: true,
@@ -12,16 +36,20 @@ import { FederationDirectoryComponent } from './federation-directory.component';
   template: `
     <section class="wrap hero">
       <div class="copy">
-        <h1>What Europe's federated brain-health networks collect, variable by variable.</h1>
+        <p class="eyebrow">MIP Data Catalog</p>
+        <h1>Explore the frontiers of clinical discovery.</h1>
         <p class="lead">
-          This catalog publishes metadata only: which federations exist, how many hospitals and records each holds, and
-          every variable in their data models. Patient records never leave the hospitals; MIP runs analyses where the
-          data lives.
+          Discover decentralized real-world clinical data across medical centers. Inspect federations and
+          variable-level data models in this metadata-only catalog. Patient records never leave the hospital
+          while MIP runs privacy-preserving federated analyses on site.
         </p>
         <div class="cta">
           <a class="btn btn-primary" routerLink="/pathology">Explore data models</a>
           <a class="btn" routerLink="/" fragment="federations">Browse federations</a>
         </div>
+        <p class="trust">
+          Metadata only · No patient records · <a routerLink="/" fragment="about">How MIP works</a>
+        </p>
       </div>
     </section>
 
@@ -49,28 +77,27 @@ import { FederationDirectoryComponent } from './federation-directory.component';
 
     <mip-federation-directory />
 
-    <section class="wrap about" id="about" aria-labelledby="ab-h">
-      <h2 id="ab-h">About</h2>
-      <div class="cols">
-        <div>
-          <h3>What MIP is</h3>
-          <p>
-            The Medical Informatics Platform (MIP) lets researchers analyse clinical brain-health data held in
-            different hospitals without moving it. Each hospital keeps its records locally; analyses run on site and
-            only aggregated results are combined.
+    <section class="about" id="about" aria-labelledby="ab-h">
+      <div class="wrap">
+        <header class="about-head">
+          <p class="eyebrow">About MIP</p>
+          <h2 id="ab-h">How federated discovery works</h2>
+          <p class="about-lead">
+            The Medical Informatics Platform (MIP) enables multi-center clinical research without centralizing
+            patient records. This public catalog exposes the structural metadata you need to assess feasibility
+            and design a study.
           </p>
-        </div>
-        <div>
-          <h3>What this catalog holds</h3>
-          <p>
-            Descriptions of federations, and the Common Data Elements (CDEs) of each pathology: groups, variables,
-            types, units, ranges and allowed values. Use it to check what exists before designing a study.
-          </p>
-          <div class="hn">
-            <div><h3 class="ok">Holds</h3><ul><li>Federation descriptions and sizes</li><li>Data model structure</li><li>Variable definitions</li></ul></div>
-            <div><h3 class="no">Never holds</h3><ul><li>Patient-level records</li></ul></div>
-          </div>
-        </div>
+        </header>
+
+        <ol class="steps" aria-label="How MIP works">
+          @for (step of steps; track step.num) {
+            <li class="step">
+              <span class="step-num num" aria-hidden="true">{{ step.num }}</span>
+              <h3>{{ step.title }}</h3>
+              <p>{{ step.body }}</p>
+            </li>
+          }
+        </ol>
       </div>
     </section>
   `,
@@ -78,6 +105,7 @@ import { FederationDirectoryComponent } from './federation-directory.component';
 })
 export class OverviewComponent implements OnInit {
   protected store = inject(CatalogStore);
+  protected readonly steps = WORKFLOW_STEPS;
 
   protected cells = () => {
     const m = this.store.metrics();
@@ -85,7 +113,6 @@ export class OverviewComponent implements OnInit {
       { label: 'federations', value: formatCount(m.federations) },
       { label: 'participating institutions', value: formatCount(m.institutions) },
       { label: 'patient records', value: formatCount(m.records) },
-      { label: 'released data models', value: formatCount(m.models) },
     ];
   };
 

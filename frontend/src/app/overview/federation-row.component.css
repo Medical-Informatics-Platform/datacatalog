@@ -4,8 +4,8 @@ article::before { content: ''; position: absolute; left: 0; top: 22px; bottom: 2
 .head { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: 8px 32px; align-items: start; }
 .ttl { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
 .facts-inline { display: none; margin-top: 8px; font-size: 0.875rem; }
-.desc { margin-top: 8px; color: var(--ink-2); font-size: 0.9375rem; max-width: 72ch; white-space: pre-line; }
-.desc.clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.desc { margin-top: 8px; color: var(--ink-2); font-size: 0.9375rem; white-space: pre-line; }
+.desc.clamp { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
 .more { margin-top: 4px; padding: 2px 0; border: 0; background: none; color: var(--blue); font-size: 0.875rem; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
 .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-content: start; text-align: right; }
 .facts dt { font-size: 0.8125rem; color: var(--ink-3); }
