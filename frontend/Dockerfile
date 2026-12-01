@@ -13,12 +13,11 @@ COPY --chown=nginx:nginx docker-entrypoint.d/00-public-hostname.envsh /docker-en
 COPY --chown=nginx:nginx nginx.conf /etc/nginx/templates/default.conf.template
 COPY --from=build --chown=nginx:nginx /app/dist/datacatalog-frontend /usr/share/nginx/html
 
-# The pinned nginx tag already has the brotli-libs fix, but not zlib 1.4-r0
-# (CVE-2026-4738). Upgrade those packages by name instead of `apk upgrade`.
+# Upgrade the packages with known findings by name instead of `apk upgrade`.
 # Versions stay unpinned so the next Alpine revision still installs.
 # hadolint ignore=DL3018
 RUN chmod 755 /docker-entrypoint.d/00-public-hostname.envsh \
-    && apk add --no-cache --upgrade brotli-libs zlib musl musl-utils \
+    && apk add --no-cache --upgrade brotli-libs zlib musl musl-utils libxml2 libxslt libexpat libcrypto3 libssl3 \
     && chown -R nginx:nginx /var/cache/nginx /etc/nginx/conf.d \
     && install -o nginx -g nginx -m 0644 /dev/null /var/run/nginx.pid
 

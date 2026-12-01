@@ -12,13 +12,12 @@ RUN poetry install --without dev --no-root
 
 FROM python:3.15.2-alpine@sha256:0f9552bb28711333da16915ec146f5e6bb44a7fdac9ced15dc17c2e0206346dd
 WORKDIR /app
-# 3.15.2-alpine still ships zlib 1.3.2-r1 (CVE-2026-4738, fixed in 1.4-r0).
-# musl in this tag is already 1.2.6-r3; upgrading it by name keeps that fix if
-# a later digest lags. Versions stay unpinned so Alpine's next revision installs.
+# Upgrade the packages with known findings by name instead of `apk upgrade`.
+# Versions stay unpinned so Alpine's next revision installs.
 # The interpreter's own pip and the pip wheel bundled for ensurepip are not
 # needed to run the service, and both carry vendored packages behind their fixes.
 # hadolint ignore=DL3018
-RUN apk add --no-cache --upgrade zlib musl musl-utils \
+RUN apk add --no-cache --upgrade zlib musl musl-utils libcrypto3 libssl3 \
     && pip uninstall -y pip \
     && rm -rf /usr/local/lib/python*/ensurepip/_bundled \
     && adduser -D -u 1001 appuser
