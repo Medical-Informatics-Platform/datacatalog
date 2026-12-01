@@ -272,7 +272,7 @@ export class PathologyComponent implements OnInit, OnDestroy {
 
   protected jump(id: string): void {
     this.clearSearch();
-    this.nav({ node: id !== ROOT_ID ? id.slice(ROOT_ID.length + 1) : null, ...(this.view() === 'index' ? { view: null } : {}) }, true);
+    this.nav({ node: id !== ROOT_ID ? id.slice(ROOT_ID.length + 1) : null }, true);
     this.flash.set(id);
     this.nonce.update((n) => n + 1);
   }
