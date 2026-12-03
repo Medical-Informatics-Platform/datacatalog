@@ -86,4 +86,24 @@ describe('FederationRowComponent', () => {
     expect(article.getAttribute('aria-labelledby')).toBe('fed-dementia-title');
     expect(el.querySelector('#fed-dementia-title')?.textContent).toContain('Dementia');
   });
+
+  it('does not show institution or record counts on the card', () => {
+    const { el } = render(fed());
+    expect(el.textContent).not.toContain('institution');
+    expect(el.textContent).not.toContain('patient record');
+  });
+
+  it('shows at most four model chips and links the rest through a "+N more" chip', () => {
+    const many = Array.from({ length: 9 }, (_, i) => model(`m${i}`, `M${i}`, 'v1'));
+    const { el } = render(fed({ pathologies: many }));
+    expect(el.querySelectorAll('a.chip:not(.chip-more)').length).toBe(4);
+    const more = el.querySelector<HTMLAnchorElement>('a.chip-more')!;
+    expect(more.textContent).toContain('+5 more');
+    expect(more.getAttribute('href')).toContain('federationCode=dementia');
+  });
+
+  it('omits the "+N more" chip when every model fits', () => {
+    const { el } = render(fed());
+    expect(el.querySelector('a.chip-more')).toBeNull();
+  });
 });
