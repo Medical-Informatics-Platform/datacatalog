@@ -10,6 +10,7 @@ import { toProblem } from '../ui/http-error';
 import { ToastService } from '../ui/toast.service';
 import { FederationDrawerComponent } from './federation-drawer.component';
 import { FederationRowComponent } from './federation-row.component';
+import { groupByTier, TIERS } from './federation-tier';
 
 @Component({
   selector: 'mip-federation-directory',
@@ -49,16 +50,32 @@ import { FederationRowComponent } from './federation-row.component';
           </div>
         }
         @case ('ready') {
-          <div class="list">
-            @for (f of shown(); track f.code) {
-              <mip-federation-row [fed]="f" [color]="store.lineColor(f.code)" [admin]="session.isAdmin()" (edit)="editFed($event)" (remove)="removeFed($event)" />
-            } @empty {
+          @if (shown().length === 0) {
+            <div class="list">
               <div class="empty">
                 <p>No federation matches {{ text() ? '“' + text() + '”' : 'these filters' }}.</p>
                 <button class="btn btn-sm" type="button" (click)="clear()">Clear filters</button>
               </div>
-            }
-          </div>
+            </div>
+          } @else {
+            <div class="tiers">
+              @for (g of grouped(); track g.meta.tier) {
+                @if (g.items.length > 0) {
+                  <section class="tier" [class.tier--wide]="g.meta.tier === 'restricted'" [id]="'tier-' + g.meta.tier" [attr.aria-labelledby]="'tier-' + g.meta.tier + '-h'">
+                    <div class="tier-head">
+                      <h3 [id]="'tier-' + g.meta.tier + '-h'">{{ g.meta.title }}</h3>
+                      <p class="intro">{{ g.meta.intro }}</p>
+                    </div>
+                    <div class="list">
+                      @for (f of g.items; track f.code) {
+                        <mip-federation-row [fed]="f" [color]="store.lineColor(f.code)" [admin]="session.isAdmin()" (edit)="editFed($event)" (remove)="removeFed($event)" />
+                      }
+                    </div>
+                  </section>
+                }
+              }
+            </div>
+          }
         }
         @default {
           <div class="list" aria-busy="true">
@@ -98,6 +115,12 @@ export class FederationDirectoryComponent {
         (!t || `${f.title} ${f.code} ${f.description}`.toLowerCase().includes(t)) &&
         (!m || f.pathologies.some((p) => (p.code ?? p.label) === m)),
     );
+  });
+
+  /** Filtered federations bucketed into the ordered access tiers. */
+  protected grouped = computed(() => {
+    const groups = groupByTier(this.shown());
+    return TIERS.map((meta) => ({ meta, items: groups[meta.tier] }));
   });
 
   protected clear(): void {
