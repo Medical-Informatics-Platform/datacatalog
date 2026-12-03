@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CatalogStore } from '../services/catalog.store';
-import { formatCount } from '../services/pathology-tree';
 import { FederationDirectoryComponent } from './federation-directory.component';
 
 interface WorkflowStep {
@@ -53,28 +52,6 @@ const WORKFLOW_STEPS: readonly WorkflowStep[] = [
       </div>
     </section>
 
-    <section class="strip" aria-label="Network figures">
-      <div class="wrap">
-        @if (store.state() === 'error') {
-          <div class="banner error" role="status">
-            <span>Network figures didn't load.</span>
-            <button class="btn btn-sm" type="button" (click)="store.load()">Retry</button>
-          </div>
-        } @else {
-          <dl class="cells" [attr.aria-busy]="store.state() !== 'ready'">
-            @for (c of cells(); track c.label) {
-              <div class="cell">
-                <dt>{{ c.label }}</dt>
-                <dd class="num">
-                  @if (store.state() === 'ready') { {{ c.value }} } @else { <span class="skel bar"></span> }
-                </dd>
-              </div>
-            }
-          </dl>
-        }
-      </div>
-    </section>
-
     <mip-federation-directory />
 
     <section class="about" id="about" aria-labelledby="ab-h">
@@ -106,15 +83,6 @@ const WORKFLOW_STEPS: readonly WorkflowStep[] = [
 export class OverviewComponent implements OnInit {
   protected store = inject(CatalogStore);
   protected readonly steps = WORKFLOW_STEPS;
-
-  protected cells = () => {
-    const m = this.store.metrics();
-    return [
-      { label: 'federations', value: formatCount(m.federations) },
-      { label: 'participating institutions', value: formatCount(m.institutions) },
-      { label: 'patient records', value: formatCount(m.records) },
-    ];
-  };
 
   ngOnInit(): void {
     this.store.ensureLoaded();
