@@ -74,6 +74,7 @@ code, .mono { font-family: var(--font-mono); font-size: 0.8125rem; }
   transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
 .btn:hover { background: var(--hover); color: var(--ink); border-color: var(--ink-3); }
+.btn:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--blue); }
 .btn-primary { background: var(--blue); border-color: var(--blue); color: #fff; }
 .btn-primary:hover { background: var(--blue-d); border-color: var(--blue-d); color: #fff; }
 .btn-danger { background: var(--error-fg); border-color: var(--error-fg); color: #fff; }
