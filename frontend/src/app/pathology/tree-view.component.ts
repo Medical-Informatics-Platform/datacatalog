@@ -25,7 +25,7 @@ const sameSet = (a: ReadonlySet<string>, b: ReadonlySet<string>) => a.size === b
 /**
  * Tree: a collapsible left-to-right node-link tree. Groups are cards (full wrapped labels, size/type bar),
  * a group's variables are one paged list node, the route to the selection is drawn in the federation colour.
- * Plain wheel pans, Ctrl/Cmd+wheel zooms, and the clicked card never moves under the pointer.
+ * Plain wheel gently zooms at the pointer, Shift+wheel pans, and the clicked card never moves under the pointer.
  */
 @Component({
   selector: 'mip-tree-view',
@@ -35,7 +35,7 @@ const sameSet = (a: ReadonlySet<string>, b: ReadonlySet<string>) => a.size === b
   host: { '[style.--line]': 'color()' },
   template: `
     <div class="hd">
-      <span>Scroll to pan · Ctrl+scroll to zoom · drag to move</span>
+      <span>Scroll to zoom · Shift+scroll to pan · drag to move</span>
       <span class="num muted">{{ layout().nodes.length }} nodes</span>
     </div>
     <div class="vp" #vp (pointerdown)="down($event)" (pointermove)="move($event)" (pointerup)="up()" (pointercancel)="up()" [class.drag]="dragging()">
@@ -138,6 +138,7 @@ export class TreeViewComponent {
   private fontTick = signal(0);
   private pendingFocus = signal<string | null>(null);
   private anchor: { id: string; sx: number; sy: number } | null = null;
+  private centerOn: string | null = null;
   private needFit = true;
   private lastReveal: string | null | undefined;
   private drag: { x: number; y: number; tx: number; ty: number; moved: boolean; id: number } | null = null;
@@ -363,6 +364,13 @@ export class TreeViewComponent {
       const f = fitTransform(vp.w, vp.h, l.width, l.height, 0.85);
       this.tf.set(f);
       if (sel) this.reveal(l, sel, Math.max(f.k, 0.85), true);
+      return;
+    }
+    if (this.centerOn) {
+      const id = this.centerOn;
+      this.centerOn = null;
+      this.lastReveal = id;
+      this.reveal(l, id, Math.max(t.k, 0.9), true);
       return;
     }
     if (this.anchor) {
@@ -591,8 +599,11 @@ export class TreeViewComponent {
     e.preventDefault();
     const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
     const t = this.tf();
-    if (e.ctrlKey || e.metaKey) this.tf.set(zoomAt(t, Math.exp(-e.deltaY * 0.0025), e.clientX - rect.left, e.clientY - rect.top));
-    else this.tf.set({ ...t, x: t.x - (e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX), y: t.y - (e.shiftKey && !e.deltaX ? 0 : e.deltaY) });
+    if (e.shiftKey) {
+      this.tf.set({ ...t, x: t.x - (e.deltaX || e.deltaY), y: t.y - (e.deltaX ? e.deltaY : 0) });
+    } else {
+      this.tf.set(zoomAt(t, Math.exp(-e.deltaY * 0.0015), e.clientX - rect.left, e.clientY - rect.top));
+    }
   }
 
   protected down(e: PointerEvent): void {
@@ -625,12 +636,14 @@ export class TreeViewComponent {
 
   protected toggle(n: BNode, e?: Event): void {
     e?.stopPropagation();
-    this.setAnchor(n);
     const s = new Set(this.expanded());
-    if (s.has(n.id)) s.delete(n.id);
-    else {
+    if (s.has(n.id)) {
+      this.setAnchor(n);
+      s.delete(n.id);
+    } else {
       if (this.accordion() && n.parentId) for (const sib of this.index().nodes.get(n.parentId)!.childIds) s.delete(sib);
       s.add(n.id);
+      this.centerOn = n.id;
     }
     this.expanded.set(s);
   }
@@ -639,9 +652,11 @@ export class TreeViewComponent {
   protected pickGroup(n: BNode): void {
     if (n.kind === 'group' && n.openable && n.expanded) return this.toggle(n);
     if (n.kind === 'root' && this.selectedId() === null) return; // nothing changes, so no anchor may linger
-    this.setAnchor(n);
     if (n.kind === 'group' && n.openable && !n.expanded) {
+      this.centerOn = n.id;
       this.expanded.set(expandPath(this.index(), n.id, this.expanded(), this.accordion()));
+    } else {
+      this.setAnchor(n);
     }
     // the clicked card is on screen already: the selection it causes must not pan the camera
     this.lastReveal = n.kind === 'root' ? null : n.id;
