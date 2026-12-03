@@ -42,7 +42,7 @@ describe('PathologyComponent', () => {
   it('renders the picker scoped to the federation in the URL', async () => {
     const harness = await ready();
     const el = harness.routeNativeElement as HTMLElement;
-    expect(el.querySelector('mip-model-picker h2')?.textContent).toContain('Data models in Dementia');
+    expect(el.querySelector('mip-model-picker h2')?.textContent).toContain('Pathologies in Dementia');
   });
 
   it('keeps federationCode in the URL when picking a model', async () => {

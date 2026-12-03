@@ -19,18 +19,18 @@ type Kind = 'all' | 'cross' | 'long';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (notFound(); as code) {
-      <div class="banner" role="status"><span>Federation <code>{{ code }}</code> not found — showing all data models.</span></div>
+      <div class="banner" role="status"><span>Federation <code>{{ code }}</code> not found — showing all pathologies.</span></div>
     }
     @if (miss(); as m) {
       <div class="banner" role="status"><span><code>{{ m }}</code> is not part of {{ federation()?.title }}.</span></div>
     }
     <header>
-      <h2>@if (federation(); as f) { Data models in {{ f.title }} } @else { Choose a data model }</h2>
-      <p class="meta muted num">{{ rows().length }} data model{{ rows().length === 1 ? '' : 's' }} in {{ families().length }} {{ families().length === 1 ? 'family' : 'families' }}</p>
+      <h2>@if (federation(); as f) { Pathologies in {{ f.title }} } @else { Choose a pathology }</h2>
+      <p class="meta muted num">{{ rows().length }} {{ rows().length === 1 ? 'version' : 'versions' }} across {{ families().length }} {{ families().length === 1 ? 'pathology' : 'pathologies' }}</p>
       <div class="ctl">
         <div class="search">
           <mip-icon name="search" />
-          <input class="input" type="search" aria-label="Filter data models" placeholder="Filter models   ( / )" [value]="text()" (input)="text.set($any($event.target).value)" />
+          <input class="input" type="search" aria-label="Filter pathologies" placeholder="Filter pathologies   ( / )" [value]="text()" (input)="text.set($any($event.target).value)" />
         </div>
         @if (hasLong()) {
           <div class="seg" role="group" aria-label="Show">
@@ -48,7 +48,7 @@ type Kind = 'all' | 'cross' | 'long';
 
     @if (sections().length) {
       <div class="sheet">
-        <div class="r th" aria-hidden="true"><span>Data model</span><span class="r-num">Variables</span><span class="r-num">Groups</span></div>
+        <div class="r th" aria-hidden="true"><span>Pathology</span><span class="r-num">Variables</span><span class="r-num">Groups</span></div>
         @for (s of sections(); track s.title) {
           <section [attr.aria-label]="s.title">
             @if (sections().length > 1) { <h3>{{ s.title }} <span class="num">{{ s.count }}</span></h3> }
@@ -75,11 +75,11 @@ type Kind = 'all' | 'cross' | 'long';
     } @else {
       <div class="banner" role="status">
         @if (text().trim()) {
-          <span>No data model matches “{{ text().trim() }}”.</span><button class="btn btn-sm" type="button" (click)="text.set(''); kind.set('all')">Clear filter</button>
+          <span>No pathology matches “{{ text().trim() }}”.</span><button class="btn btn-sm" type="button" (click)="text.set(''); kind.set('all')">Clear filter</button>
         } @else if (federation()) {
-          <span>{{ federation()!.title }} has no released data models yet.</span>
+          <span>{{ federation()!.title }} has no released pathologies yet.</span>
         } @else {
-          <span>No data models in the catalog yet.</span>
+          <span>No pathologies in the catalog yet.</span>
         }
       </div>
     }

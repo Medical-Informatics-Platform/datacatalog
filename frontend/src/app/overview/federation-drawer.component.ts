@@ -69,8 +69,8 @@ const httpUrl = (c: AbstractControl): ValidationErrors | null => {
           </div>
         </div>
         <fieldset class="field models">
-          <legend class="lbl">Released data models ({{ picked().size }} selected)</legend>
-          <input class="input" type="search" placeholder="Filter data models" aria-label="Filter data models" [value]="q()" (input)="q.set($any($event.target).value)" />
+          <legend class="lbl">Released pathologies ({{ picked().size }} selected)</legend>
+          <input class="input" type="search" placeholder="Filter pathologies" aria-label="Filter pathologies" [value]="q()" (input)="q.set($any($event.target).value)" />
           <ul class="list">
             @for (m of shown(); track m.uuid) {
               <li>
@@ -80,7 +80,7 @@ const httpUrl = (c: AbstractControl): ValidationErrors | null => {
                 </label>
               </li>
             } @empty {
-              <li class="muted pad">No released data models match.</li>
+              <li class="muted pad">No released pathologies match.</li>
             }
           </ul>
         </fieldset>

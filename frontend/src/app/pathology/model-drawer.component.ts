@@ -21,7 +21,7 @@ export interface ModelDrawerData {
   template: `
     <form class="mip-panel mip-drawer" (submit)="$event.preventDefault(); submit()" novalidate role="dialog" aria-modal="true" aria-labelledby="md-t">
       <div class="panel-h">
-        <h2 id="md-t">{{ model ? 'Update ' + model.label + ' ' + model.version : 'Import data model' }}</h2>
+        <h2 id="md-t">{{ model ? 'Update ' + model.label + ' ' + model.version : 'Import pathology' }}</h2>
         <button class="btn btn-ghost btn-icon" type="button" aria-label="Close" [disabled]="busy()" (click)="ref.close()"><mip-icon name="x" /></button>
       </div>
       <div class="panel-b">
@@ -35,7 +35,7 @@ export interface ModelDrawerData {
           </div>
         }
         <p class="muted">
-          {{ model ? 'Replace this data model with a new definition.' : 'Creates a draft data model. Release it when it is ready to be public.' }}
+          {{ model ? 'Replace this pathology with a new definition.' : 'Creates a draft pathology. Release it when it is ready to be public.' }}
           Use a JSON file or an Excel (.xlsx) sheet.
         </p>
         <div class="field">
@@ -53,7 +53,7 @@ export interface ModelDrawerData {
             <span class="help">Excel sheets carry no version, so enter it here, e.g. <code>v5</code>.</span>
             @if (versionError()) { <span class="err">Enter a version.</span> }
           </div>
-          <label class="check"><input type="checkbox" [checked]="longitudinal()" (change)="longitudinal.set($any($event.target).checked)" /> Longitudinal data model</label>
+          <label class="check"><input type="checkbox" [checked]="longitudinal()" (change)="longitudinal.set($any($event.target).checked)" /> Longitudinal pathology</label>
         } @else if (file()) {
           <p class="muted">Version and design are read from the JSON file.</p>
         }
@@ -61,7 +61,7 @@ export interface ModelDrawerData {
       <div class="panel-f">
         <button class="btn" type="button" [disabled]="busy()" (click)="ref.close()">Cancel</button>
         <button class="btn btn-primary" type="submit" [attr.aria-busy]="busy()" [disabled]="busy()">
-          {{ busy() ? (model ? 'Updating…' : 'Importing…') : model ? 'Update data model' : 'Import data model' }}
+          {{ busy() ? (model ? 'Updating…' : 'Importing…') : model ? 'Update pathology' : 'Import pathology' }}
         </button>
       </div>
     </form>
@@ -119,13 +119,13 @@ export class ModelDrawerComponent {
     this.problem.set(null);
     req.subscribe({
       next: () => {
-        this.toast.success(m ? 'Data model updated' : 'Data model imported');
+        this.toast.success(m ? 'Pathology updated' : 'Pathology imported');
         this.store.load();
         this.ref.close(true);
       },
       error: (e) => {
         this.busy.set(false);
-        this.problem.set(toProblem(e, m ? 'update the data model' : 'import the data model'));
+        this.problem.set(toProblem(e, m ? 'update the pathology' : 'import the pathology'));
       },
     });
   }

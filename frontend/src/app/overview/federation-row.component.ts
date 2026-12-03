@@ -8,8 +8,8 @@ import { IconComponent } from '../ui/icon.component';
 
 type Fed = Federation & { pathologies: Pathology[] };
 
-/** Chips shown before collapsing the rest into a "+N more" link, so cards keep a similar height. */
-const MAX_CHIPS = 4;
+/** Entries shown before linking to the full list, so cards keep a similar height. */
+const MAX_VISIBLE_PATHOLOGIES = 4;
 
 @Component({
   selector: 'mip-federation-row',
@@ -19,7 +19,7 @@ const MAX_CHIPS = 4;
   template: `
     <article [id]="'fed-' + fed().code" [attr.aria-labelledby]="'fed-' + fed().code + '-title'" tabindex="-1" [style.--line]="color()">
       <header class="head">
-        <h3 [id]="'fed-' + fed().code + '-title'">{{ fed().title }}</h3>
+        <h4 [id]="'fed-' + fed().code + '-title'">{{ fed().title }}</h4>
         @if (admin()) {
           <span class="admin-icons">
             <button class="btn btn-sm btn-icon" type="button" [attr.aria-label]="'Edit ' + fed().title" (click)="edit.emit(fed())"><mip-icon name="edit" [size]="16" /></button>
@@ -34,27 +34,33 @@ const MAX_CHIPS = 4;
         </button>
       }
       <div class="foot">
-        <p class="lbl" [id]="'m-' + fed().code">Data models</p>
-        <ul class="chips" [attr.aria-labelledby]="'m-' + fed().code">
+        <p class="lbl" [id]="'m-' + fed().code">Pathologies</p>
+        <ul class="pathology-list" [attr.aria-labelledby]="'m-' + fed().code">
           @for (m of visible(); track m.uuid) {
             <li>
-              <a class="chip" routerLink="/pathology" [queryParams]="{ federationCode: fed().code, pathologyCode: m.code, version: m.version }">
-                <span class="dot" [style.--line]="color()"></span>{{ m.label }} <span class="ver muted">{{ m.version }}</span>
+              <a class="pathology-link" routerLink="/pathology" [queryParams]="{ federationCode: fed().code, pathologyCode: m.code, version: m.version }">
+                <span class="pathology-details">
+                  <strong>{{ m.label }}</strong>
+                  @if (m.version) { <span class="ver muted">{{ m.version }}</span> }
+                </span>
+                <mip-icon name="right" [size]="14" />
               </a>
             </li>
           } @empty {
-            <li class="muted small">No released data models yet.</li>
+            <li class="pathology-empty muted">No released pathologies yet.</li>
           }
           @if (hidden() > 0) {
-            <li>
-              <a class="chip chip-more" routerLink="/pathology" [queryParams]="{ federationCode: fed().code }">+{{ hidden() }} more<span class="sr-only"> data models in {{ fed().title }}</span></a>
+            <li class="pathology-overflow">
+              <a class="pathology-more" routerLink="/pathology" [queryParams]="{ federationCode: fed().code }">
+                +{{ hidden() }} more<span class="sr-only"> {{ hidden() === 1 ? 'pathology' : 'pathologies' }} in {{ fed().title }}</span>
+              </a>
             </li>
           }
         </ul>
         <div class="acts">
           @if (count() > 0) {
             <a class="btn btn-primary" routerLink="/pathology" [queryParams]="{ federationCode: fed().code }">
-              Explore {{ count() }} data model{{ count() === 1 ? '' : 's' }} <mip-icon name="right" [size]="15" /><span class="sr-only"> in {{ fed().title }}</span>
+              Explore {{ count() }} {{ count() === 1 ? 'pathology' : 'pathologies' }} <mip-icon name="right" [size]="15" /><span class="sr-only"> in {{ fed().title }}</span>
             </a>
           }
           @if (fed().url) {
@@ -77,8 +83,8 @@ export class FederationRowComponent {
   protected overflows = signal(false);
   private desc = viewChild.required<ElementRef<HTMLElement>>('desc');
   protected count = computed(() => this.fed().pathologies.length);
-  protected visible = computed(() => this.fed().pathologies.slice(0, MAX_CHIPS));
-  protected hidden = computed(() => Math.max(0, this.count() - MAX_CHIPS));
+  protected visible = computed(() => this.fed().pathologies.slice(0, MAX_VISIBLE_PATHOLOGIES));
+  protected hidden = computed(() => this.count() - this.visible().length);
 
   constructor() {
     afterNextRender(() => {

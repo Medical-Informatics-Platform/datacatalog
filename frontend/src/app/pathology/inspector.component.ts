@@ -23,7 +23,7 @@ const TYPES = ['integer', 'real', 'nominal', 'text'];
 
         @if (n.kind === 'variable' && n.variable; as v) {
           <section>
-            @if (v.description) { <p class="desc">{{ v.description }}</p> } @else { <p class="muted">No description in this model.</p> }
+            @if (v.description) { <p class="desc">{{ v.description }}</p> } @else { <p class="muted">No description in this pathology.</p> }
             <dl class="dl">
               <dt>Type</dt><dd>{{ v.type }}</dd>
               @if (v.sql_type) { <dt>SQL type</dt><dd class="mono">{{ v.sql_type }}</dd> }

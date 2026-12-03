@@ -22,7 +22,7 @@ import { groupByTier, TIERS } from './federation-tier';
       <div class="head">
         <div class="head-copy">
           <h2 id="fd-h">Federations</h2>
-          <p class="intro">Choose a federation to explore its data models.</p>
+          <p class="intro">Choose a federation to explore its pathologies.</p>
         </div>
         @if (session.isAdmin()) {
           <button class="btn btn-primary" type="button" (click)="create()"><mip-icon name="plus" /> New federation</button>
@@ -34,7 +34,7 @@ import { groupByTier, TIERS } from './federation-tier';
           <input #q class="input" type="search" aria-label="Filter federations" placeholder="Filter federations" [value]="text()" (input)="text.set($any($event.target).value)" />
         </div>
         <label class="sel">
-          <span class="muted">Has data model</span>
+          <span class="muted">Pathology</span>
           <select class="input" [value]="model()" (change)="model.set($any($event.target).value)">
             <option value="">All</option>
             @for (o of modelOptions(); track o.code) { <option [value]="o.code">{{ o.label }}</option> }
@@ -139,7 +139,7 @@ export class FederationDirectoryComponent {
   protected async removeFed(f: Federation): Promise<void> {
     const ok = await this.confirmSvc.confirm({
       title: `Delete federation “${f.title}”?`,
-      message: 'It disappears from the public catalog. Its data models are kept.',
+      message: 'It disappears from the public catalog. Its pathologies are kept.',
       confirmLabel: 'Delete federation',
       danger: true,
       typeToConfirm: f.code,

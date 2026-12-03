@@ -18,7 +18,7 @@ const WORKFLOW_STEPS: readonly WorkflowStep[] = [
   {
     num: '02',
     title: 'Records stay in hospitals',
-    body: 'Each participating medical center maps its cohort to the shared data model locally. Patient-level records never leave the hospital.',
+    body: 'Each participating medical center maps its cohort to the shared variable definitions locally. Patient-level records never leave the hospital.',
   },
   {
     num: '03',
@@ -38,12 +38,12 @@ const WORKFLOW_STEPS: readonly WorkflowStep[] = [
         <p class="eyebrow">MIP Data Catalog</p>
         <h1>Explore the frontiers of clinical discovery.</h1>
         <p class="lead">
-          Discover decentralized real-world clinical data across medical centers. Inspect federations and
-          variable-level data models in this metadata-only catalog. Patient records never leave the hospital
+          Discover decentralized real-world clinical data across medical centers. Inspect federations, pathologies, and their
+          variables in this metadata-only catalog. Patient records never leave the hospital
           while MIP runs privacy-preserving federated analyses on site.
         </p>
         <div class="cta">
-          <a class="btn btn-primary" routerLink="/pathology">Explore data models</a>
+          <a class="btn btn-primary" routerLink="/pathology">Explore pathologies</a>
           <a class="btn" routerLink="/" fragment="federations">Browse federations</a>
         </div>
         <p class="trust">

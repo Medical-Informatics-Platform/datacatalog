@@ -47,7 +47,7 @@ const CAP = 200;
 
     @switch (true) {
       @case (store.state() === 'error') {
-        <div class="state"><div class="banner error" role="alert"><span>Data models didn't load.</span><button class="btn btn-sm" type="button" (click)="store.load()">Retry</button></div></div>
+        <div class="state"><div class="banner error" role="alert"><span>Pathologies didn't load.</span><button class="btn btn-sm" type="button" (click)="store.load()">Retry</button></div></div>
       }
       @case (store.state() !== 'ready') {
         <div class="work" aria-busy="true">
@@ -97,7 +97,7 @@ const CAP = 200;
         </div>
         <div class="route" [class.hide]="view() === 'index' || (view() === 'browse' && active())" [class.notree]="view() === 'tree'" [class.rootonly]="!node()">
           <mip-route-strip [crumbs]="node()?.path ?? ix.nodes.get(ix.rootId)!.path" [color]="color()" (go)="select($event)" />
-          @if (node()) { <button class="btn btn-ghost btn-sm" type="button" (click)="select(null)">Collapse to model</button> }
+          @if (node()) { <button class="btn btn-ghost btn-sm" type="button" (click)="select(null)">Collapse to pathology</button> }
         </div>
 
         <div class="work">
@@ -301,20 +301,20 @@ export class PathologyComponent implements OnInit, OnDestroy {
     } else if (a === 'release' && m) {
       const ok = await this.confirmSvc.confirm({
         title: `Release ${m.label} ${m.version}?`,
-        message: 'Released data models become visible to everyone in the public catalog and can be linked to federations.',
-        confirmLabel: 'Release data model',
+        message: 'Released pathologies become visible to everyone in the public catalog and can be linked to federations.',
+        confirmLabel: 'Release pathology',
       });
-      if (ok) this.run(this.pathologySvc.releasePathology(m.uuid), 'Data model released', 'release the data model');
+      if (ok) this.run(this.pathologySvc.releasePathology(m.uuid), 'Pathology released', 'release the pathology');
     } else if (a === 'delete' && m) {
       const ok = await this.confirmSvc.confirm({
         title: `Delete ${m.label} ${m.version}?`,
-        message: 'The data model is removed from the catalog and from any federation that uses it. This cannot be undone.',
-        confirmLabel: 'Delete data model',
+        message: 'The pathology is removed from the catalog and from any federation that uses it. This cannot be undone.',
+        confirmLabel: 'Delete pathology',
         danger: true,
         typeToConfirm: m.code ?? m.label,
       });
       if (ok) {
-        this.run(this.pathologySvc.deletePathology(m.uuid), 'Data model deleted', 'delete the data model', () =>
+        this.run(this.pathologySvc.deletePathology(m.uuid), 'Pathology deleted', 'delete the pathology', () =>
           this.nav({ pathologyCode: null, version: null, latest: null, node: null }),
         );
       }

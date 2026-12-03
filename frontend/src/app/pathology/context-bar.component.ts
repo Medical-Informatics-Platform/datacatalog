@@ -32,9 +32,9 @@ export type ModelAction = 'import' | 'update' | 'release' | 'delete';
         <li class="sep" aria-hidden="true">/</li>
         <li>
           @if (model(); as m) {
-            <button class="crumb" type="button" (click)="clearModel.emit()">Data models</button>
+            <button class="crumb" type="button" (click)="clearModel.emit()">Pathologies</button>
           } @else {
-            <span class="here" aria-current="page">Data models</span>
+            <span class="here" aria-current="page">Pathologies</span>
           }
         </li>
         @if (model(); as m) {
@@ -48,7 +48,7 @@ export type ModelAction = 'import' | 'update' | 'release' | 'delete';
                 @for (v of versions(); track v.uuid) {
                   <button class="mi" type="button" cdkMenuItem (click)="modelChange.emit(v.uuid)"><span class="mono">{{ v.version }}</span> @if (expert() && !v.released) { <span class="badge badge-draft">Draft</span> } @if (v.uuid === m.uuid) { <mip-icon class="ck" name="check" [size]="16" /> }</button>
                 }
-                <button class="mi all" type="button" cdkMenuItem (click)="clearModel.emit()">All data models…</button>
+                <button class="mi all" type="button" cdkMenuItem (click)="clearModel.emit()">All pathologies…</button>
               </div>
             </ng-template>
           </li>
@@ -69,13 +69,13 @@ export type ModelAction = 'import' | 'update' | 'release' | 'delete';
         </ng-template>
       }
       @if (expert() && !model()) {
-        <button class="btn btn-sm" type="button" (click)="action.emit('import')"><mip-icon name="upload" [size]="16" /> Import data model…</button>
+        <button class="btn btn-sm" type="button" (click)="action.emit('import')"><mip-icon name="upload" [size]="16" /> Import pathology…</button>
       }
       @if (expert() && model()) {
         <button class="btn btn-sm" type="button" [cdkMenuTriggerFor]="manageMenu">Manage <mip-icon name="down" [size]="14" /></button>
         <ng-template #manageMenu>
           <div class="menu" cdkMenu>
-            <button class="mi" type="button" cdkMenuItem (click)="action.emit('import')"><mip-icon name="upload" [size]="16" /> Import new data model…</button>
+            <button class="mi" type="button" cdkMenuItem (click)="action.emit('import')"><mip-icon name="upload" [size]="16" /> Import new pathology…</button>
             @if (model(); as m) {
               <button class="mi" type="button" cdkMenuItem (click)="action.emit('update')"><mip-icon name="edit" [size]="16" /> Update from file…</button>
               @if (!m.released) { <button class="mi" type="button" cdkMenuItem (click)="action.emit('release')"><mip-icon name="check" [size]="16" /> Release…</button> }

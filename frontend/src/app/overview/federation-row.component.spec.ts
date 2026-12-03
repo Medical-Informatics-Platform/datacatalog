@@ -46,18 +46,18 @@ describe('FederationRowComponent', () => {
 
   it('labels the primary action with the model count', () => {
     const { el } = render(fed({ pathologies: [model('m1', 'A', 'v1'), model('m2', 'B', 'v2'), model('m3', 'C', 'v3')] }));
-    expect(el.querySelector('a.btn-primary')?.textContent).toContain('Explore 3 data models');
+    expect(el.querySelector('a.btn-primary')?.textContent).toContain('Explore 3 pathologies');
   });
 
   it('uses the singular label for one model', () => {
     const { el } = render(fed());
-    expect(el.querySelector('a.btn-primary')?.textContent).toContain('Explore 1 data model');
+    expect(el.querySelector('a.btn-primary')?.textContent).toContain('Explore 1 pathology');
   });
 
   it('hides the primary action and shows the empty text when there are no models', () => {
     const { el } = render(fed({ pathologies: [] }));
     expect(el.querySelector('a.btn-primary')).toBeNull();
-    expect(el.textContent).toContain('No released data models yet.');
+    expect(el.textContent).toContain('No released pathologies yet.');
   });
 
   it('hides Open MIP when the federation has no URL, and marks it noopener otherwise', () => {
@@ -84,7 +84,7 @@ describe('FederationRowComponent', () => {
     const { el } = render(fed());
     const article = el.querySelector('article')!;
     expect(article.getAttribute('aria-labelledby')).toBe('fed-dementia-title');
-    expect(el.querySelector('#fed-dementia-title')?.textContent).toContain('Dementia');
+    expect(el.querySelector('h4#fed-dementia-title')?.textContent).toContain('Dementia');
   });
 
   it('does not show institution or record counts on the card', () => {
@@ -93,17 +93,23 @@ describe('FederationRowComponent', () => {
     expect(el.textContent).not.toContain('patient record');
   });
 
-  it('shows at most four model chips and links the rest through a "+N more" chip', () => {
+  it('shows four pathology links with separate version text and links the rest through "+N more"', () => {
     const many = Array.from({ length: 9 }, (_, i) => model(`m${i}`, `M${i}`, 'v1'));
     const { el } = render(fed({ pathologies: many }));
-    expect(el.querySelectorAll('a.chip:not(.chip-more)').length).toBe(4);
-    const more = el.querySelector<HTMLAnchorElement>('a.chip-more')!;
+    expect(el.querySelector('#m-dementia')?.textContent?.trim()).toBe('Pathologies');
+    const links = el.querySelectorAll<HTMLAnchorElement>('a.pathology-link');
+    expect(links.length).toBe(4);
+    expect(links[0].querySelector('strong')?.textContent).toBe('M0');
+    expect(links[0].querySelector('.ver')?.textContent).toBe('v1');
+    expect(links[0].getAttribute('href')).toContain('pathologyCode=m0&version=v1');
+    const more = el.querySelector<HTMLAnchorElement>('a.pathology-more')!;
     expect(more.textContent).toContain('+5 more');
+    expect(more.textContent).toContain('pathologies in Dementia');
     expect(more.getAttribute('href')).toContain('federationCode=dementia');
   });
 
-  it('omits the "+N more" chip when every model fits', () => {
+  it('omits the "+N more" link when every pathology fits', () => {
     const { el } = render(fed());
-    expect(el.querySelector('a.chip-more')).toBeNull();
+    expect(el.querySelector('a.pathology-more')).toBeNull();
   });
 });

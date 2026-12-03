@@ -42,7 +42,7 @@ describe('ModelPickerComponent', () => {
 
   it('scopes the list to the federation and names it in the heading', () => {
     const { el } = setup(models, fed('dementia', 'Dementia', ['1', '2']), 'dementia');
-    expect(el.querySelector('h2')?.textContent).toContain('Data models in Dementia');
+    expect(el.querySelector('h2')?.textContent).toContain('Pathologies in Dementia');
     const hrefs = [...el.querySelectorAll<HTMLAnchorElement>('a.row')].map((a) => a.getAttribute('href') ?? '');
     expect(hrefs.length).toBe(2);
     expect(hrefs.every((h) => h.includes('pathologyCode=tbi'))).toBe(true);
@@ -91,6 +91,6 @@ describe('ModelPickerComponent', () => {
     input.dispatchEvent(new Event('input'));
     f.detectChanges();
     expect(el.querySelectorAll('a.row').length).toBe(0);
-    expect(el.textContent).toContain('No data model matches');
+    expect(el.textContent).toContain('No pathology matches');
   });
 });

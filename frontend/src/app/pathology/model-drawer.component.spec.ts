@@ -36,10 +36,10 @@ describe('ModelDrawerComponent upload errors', () => {
     fixture.detectChanges();
   };
 
-  it('shows the backend message verbatim when a JSON upload is rejected with a 409', async () => {
+  it('shows the conflict details using catalog terminology when a JSON upload is rejected', async () => {
     await upload(409, { error: 'Data model with code: x and version: 1 already exists.' });
     const banner = el().querySelector('.banner.error')!;
-    expect(banner.textContent).toContain('already exists.');
+    expect(banner.textContent).toContain('Pathology with code: x and version: 1 already exists.');
     expect(el().querySelector('button[type=submit]')!.hasAttribute('disabled')).toBeFalse(); // drawer stays usable
   });
 
