@@ -1,6 +1,6 @@
 # Step 1: Build the Angular app
 # Base images are pinned by digest; Dependabot bumps the digest when the tag is rebuilt.
-FROM node:26.13.1-trixie@sha256:f8e5d4bb28fa55c74f1345166a082a10b7c68f22304350c1ce0d18358ae94996 AS build
+FROM node:26.15.1-trixie@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21 AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
