@@ -21,7 +21,7 @@ export interface TierMeta {
 export const TIERS: readonly TierMeta[] = [
   { tier: 'mip-public', title: 'Public', intro: 'Open, easy-to-access data. Requires only an EBRAINS account.' },
   { tier: 'fair', title: 'FAIR', intro: 'Datasets that are easier to access, with light registration.' },
-  { tier: 'restricted', title: 'Restricted', intro: 'Harder-to-access data that needs approval or credentials.' },
+  { tier: 'restricted', title: 'Restricted', intro: 'Governed federations that require membership approval.' },
 ];
 
 export function accessTier(code: string | undefined | null): AccessTier {
